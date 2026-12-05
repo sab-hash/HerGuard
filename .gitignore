@@ -1,0 +1,27 @@
+# Dependencies & build outputs
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/coverage/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+*.pem
+*.key
+
+# Go binaries & test artifacts
+backend/bin/
+backend/api
+backend/api.exe
+backend/*.exe
+backend/coverage.out
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
