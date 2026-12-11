@@ -17,17 +17,58 @@ export interface Dictionary {
     settings: string;
     admin: string;
     login: string;
+    getStarted: string;
     signOut: string;
   };
   home: {
     badge: string;
-    heroTitle: string;
+    heroTitleLine1: string;
+    heroTitleLine2: string;
     heroSubtitle: string;
     ctaSupport: string;
+    ctaExplore: string;
     ctaOpportunities: string;
     ctaDocs: string;
+    trustNoAccount: string;
+    trustBilingual: string;
+    startTitle: string;
+    startSubtitle: string;
+    pathwaySupportDesc: string;
+    pathwayDocsTitle: string;
+    pathwayDocsDesc: string;
+    pathwayEmotionalTitle: string;
+    pathwayEmotionalDesc: string;
+    pathwayOpportunitiesTitle: string;
+    pathwayOpportunitiesDesc: string;
+    featuredTitle: string;
+    featuredSubtitle: string;
+    filterAll: string;
+    filterMedicalShelter: string;
+    filterLegal: string;
+    filterCounseling: string;
+    howTitle: string;
+    howSubtitle: string;
+    step1Label: string;
+    step1Title: string;
+    step1Body: string;
+    step2Label: string;
+    step2Title: string;
+    step2Body: string;
+    step3Label: string;
+    step3Title: string;
+    step3Body: string;
+    opportunitiesTitle: string;
+    opportunitiesSubtitle: string;
+    viewAllOpportunities: string;
+    learnMore: string;
     safetyTitle: string;
     safetyBody: string;
+  };
+  footer: {
+    description: string;
+    orgHeading: string;
+    safetyHeading: string;
+    copyright: string;
   };
   support: {
     title: string;
@@ -113,27 +154,81 @@ export const dictionaries: Record<Locale, Dictionary> = {
       "Showing fictional demonstration data while the backend API or database is disconnected.",
     nav: {
       home: "Home",
-      support: "Support Services",
+      support: "Find Support",
       documentation: "Safe Documentation",
       community: "Community",
       opportunities: "Opportunities",
       dashboard: "Dashboard",
       settings: "Settings",
       admin: "Admin",
-      login: "Sign In",
+      login: "Login",
+      getStarted: "Get Started",
       signOut: "Sign Out",
     },
     home: {
-      badge: "BRUH-ENAT Women’s Tech Hackathon 2026",
-      heroTitle: "HerConnect — Support. Safety. Opportunities.",
+      badge: "SAFE & CONFIDENTIAL IN ETHIOPIA",
+      heroTitleLine1: "You deserve support.",
+      heroTitleLine2: "You deserve to be heard.",
       heroSubtitle:
-        "A multilingual (English & Amharic), privacy-conscious platform connecting women in Ethiopia with support services, private personal documentation tools, emotional coping resources, and financial opportunities.",
-      ctaSupport: "Find Support Services",
+        "Find trusted support services, access helpful resources and discover opportunities to move forward.",
+      ctaSupport: "Find Support",
+      ctaExplore: "Explore Resources",
       ctaOpportunities: "Browse Opportunities",
       ctaDocs: "Open Safe Documentation",
+      trustNoAccount: "No account required to browse",
+      trustBilingual: "Available in English & አማርኛ",
+      startTitle: "Where would you like to start?",
+      startSubtitle:
+        "Choose the pathway that fits your needs today. Everything you explore here stays private.",
+      pathwaySupportDesc:
+        "Locate verified medical clinics, legal aid offices, and safe shelters across Ethiopia.",
+      pathwayDocsTitle: "Document an Incident",
+      pathwayDocsDesc:
+        "Privately record dates, details, and notes in a secure personal log at your own pace.",
+      pathwayEmotionalTitle: "Emotional Support",
+      pathwayEmotionalDesc:
+        "Access trauma-informed guides, grounding exercises, and compassionate connections.",
+      pathwayOpportunitiesTitle: "Financial Opportunities",
+      pathwayOpportunitiesDesc:
+        "Discover scholarships, job placements, vocational training, and small business grants.",
+      featuredTitle: "Featured Verified Support",
+      featuredSubtitle:
+        "Representative directory of verified support centers offering confidential care across Ethiopia.",
+      filterAll: "All Services",
+      filterMedicalShelter: "Medical & Shelter",
+      filterLegal: "Legal Aid",
+      filterCounseling: "Counseling",
+      howTitle: "How HerConnect Works",
+      howSubtitle:
+        "Simple, unhurried steps designed so you remain in complete control of your choices.",
+      step1Label: "Step One",
+      step1Title: "Find the support you need.",
+      step1Body:
+        "Browse verified clinics, legal centers, and emotional support guides by city or service type without sharing personal details.",
+      step2Label: "Step Two",
+      step2Title: "Explore your available options.",
+      step2Body:
+        "Review clear service hours, languages spoken, and private documentation tools alongside financial and training programs.",
+      step3Label: "Step Three",
+      step3Title: "Take your next step at your own pace.",
+      step3Body:
+        "Reach out to a trusted organization when you feel ready, or save private notes and opportunities for later.",
+      opportunitiesTitle: "Opportunities to Move Forward",
+      opportunitiesSubtitle:
+        "Curated scholarships, job openings, business development grants, and skills training for women across Ethiopia.",
+      viewAllOpportunities: "View all opportunities",
+      learnMore: "Learn more",
       safetyTitle: "Safety & Privacy Boundaries",
       safetyBody:
         "Incident documentation is scoped strictly to your account on the backend. This prototype uses fictional data for demonstrations and should not replace emergency hotlines or professional care.",
+    },
+    footer: {
+      description:
+        "A safe, confidential platform connecting women and girls in Ethiopia with verified support organizations, private documentation, and pathways to independence.",
+      orgHeading: "Organization",
+      safetyHeading: "Safety & Resources",
+      copyright:
+        "© 2026 HerConnect Ethiopia. Designed with privacy and accessibility first.",
     },
     support: {
       title: "Support Services Map & Directory",
@@ -227,7 +322,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       "የባክኤንድ ኤፒአይ ወይም ዳታቤዝ ስላልተገናኘ የሙከራ (የውሸት) መረጃ እየታየ ነው።",
     nav: {
       home: "መነሻ",
-      support: "የድጋፍ አገልግሎቶች",
+      support: "ድጋፍ ያግኙ",
       documentation: "ደህንነቱ የተጠበቀ መዝገብ",
       community: "ማህበረሰብ",
       opportunities: "እድሎች",
@@ -235,19 +330,71 @@ export const dictionaries: Record<Locale, Dictionary> = {
       settings: "ቅንብሮች",
       admin: "አስተዳደር",
       login: "ይግቡ",
+      getStarted: "ይጀምሩ",
       signOut: "ውጣ",
     },
     home: {
-      badge: "BRUH-ENAT የሴቶች ቴክ ሃካቶን 2026",
-      heroTitle: "HerConnect — ድጋፍ። ደህንነት። እድሎች።",
+      badge: "ደህንነቱ የተጠበቀ እና ሚስጥራዊ በኢትዮጵያ",
+      heroTitleLine1: "ድጋፍ ይገባዎታል።",
+      heroTitleLine2: "መደመጥ ይገባዎታል።",
       heroSubtitle:
-        "በኢትዮጵያ ውስጥ ያሉ ሴቶችን ከድጋፍ አገልግሎቶች፣ ከግል ደህንነቱ የተጠበቀ መዝገብ፣ ከስነ-ልቦና ድጋፍ እና ከፋይናንስ/ስራ እድሎች ጋር የሚያገናኝ ባለብዙ ቋንቋ መድረክ።",
-      ctaSupport: "የድጋፍ አገልግሎቶችን ያግኙ",
+        "የታመኑ የድጋፍ አገልግሎቶችን ያግኙ፣ ጠቃሚ መርጃዎችን ይመልከቱ እና ወደፊት ለመራመድ እድሎችን ያግኙ።",
+      ctaSupport: "ድጋፍ ያግኙ",
+      ctaExplore: "መርጃዎችን ይመልከቱ",
       ctaOpportunities: "እድሎችን ይመልከቱ",
       ctaDocs: "ደህንነቱ የተጠበቀ መዝገብ ክፈት",
+      trustNoAccount: "ለመመልከት መለያ አያስፈልግም",
+      trustBilingual: "በእንግሊዝኛ እና በአማርኛ ይገኛል",
+      startTitle: "ከየት መጀመር ይፈልጋሉ?",
+      startSubtitle:
+        "ዛሬ ከፍላጎትዎ ጋር የሚስማማውን መንገድ ይምረጡ። እዚህ የሚያዩት ሁሉ በሚስጥር ይያዛል።",
+      pathwaySupportDesc:
+        "በኢትዮጵያ ውስጥ የተረጋገጡ የህክምና ክሊኒኮችን፣ የህግ ድጋፍ ቢሮዎችን እና ደህንነቱ የተጠበቀ መጠለያዎችን ያግኙ።",
+      pathwayDocsTitle: "ክስተትን ይመዝግቡ",
+      pathwayDocsDesc:
+        "ቀኖችን፣ ዝርዝሮችን እና ማስታወሻዎችን በራስዎ ፍጥነት በግል ደህንነቱ የተጠበቀ መዝገብ ውስጥ ያስቀምጡ።",
+      pathwayEmotionalTitle: "የስነ-ልቦና ድጋፍ",
+      pathwayEmotionalDesc:
+        "የመረጋጋት ልምምዶችን፣ የስነ-ልቦና መመሪያዎችን እና ደጋፊ የማህበረሰብ ግንኙነቶችን ያግኙ።",
+      pathwayOpportunitiesTitle: "የፋይናንስ እድሎች",
+      pathwayOpportunitiesDesc:
+        "ስኮላርሺፖችን፣ የስራ እድሎችን፣ የሙያ ስልጠናዎችን እና የአነስተኛ ንግድ ድጋፎችን ያግኙ።",
+      featuredTitle: "ተመራጭ የተረጋገጡ የድጋፍ ማዕከላት",
+      featuredSubtitle:
+        "በመላው ኢትዮጵያ ሚስጥራዊ እንክብካቤ የሚሰጡ የተረጋገጡ የድጋፍ ማዕከላት ማውጫ።",
+      filterAll: "ሁሉም አገልግሎቶች",
+      filterMedicalShelter: "ህክምና እና መጠለያ",
+      filterLegal: "የህግ ድጋፍ",
+      filterCounseling: "የስነ-ልቦና ምክር",
+      howTitle: "HerConnect እንዴት ይሰራል",
+      howSubtitle: "በምርጫዎችዎ ላይ ሙሉ ቁጥጥር እንዲኖርዎት የተዘጋጁ ቀላል ደረጃዎች።",
+      step1Label: "ደረጃ አንድ",
+      step1Title: "የሚፈልጉትን ድጋፍ ያግኙ።",
+      step1Body:
+        "የግል መረጃ ሳያጋሩ የተረጋገጡ ክሊኒኮችን፣ የህግ ማዕከላትን እና የስነ-ልቦና መመሪያዎችን በከተማ ወይም በአገልግሎት ይፈልጉ።",
+      step2Label: "ደረጃ ሁለት",
+      step2Title: "ያሉትን አማራጮች ይመርምሩ።",
+      step2Body:
+        "የአገልግሎት ሰዓቶችን፣ የሚነገሩ ቋንቋዎችን እና የግል መዝገብ መሳሪያዎችን ከፋይናንስ እና ስልጠና ፕሮግራሞች ጋር ይመልከቱ።",
+      step3Label: "ደረጃ ሶስት",
+      step3Title: "በራስዎ ፍጥነት ቀጣዩን እርምጃ ይውሰዱ።",
+      step3Body:
+        "ዝግጁ ሲሆኑ የታመነ ድርጅትን ያግኙ፣ ወይም የግል ማስታወሻዎችን እና እድሎችን ለበኋላ ያስቀምጡ።",
+      opportunitiesTitle: "ወደፊት ለመራመድ እድሎች",
+      opportunitiesSubtitle:
+        "በመላው ኢትዮጵያ ለሴቶች የተመረጡ ስኮላርሺፖች፣ የስራ እድሎች፣ የንግድ ድጋፎች እና የክህሎት ስልጠናዎች።",
+      viewAllOpportunities: "ሁሉንም እድሎች ይመልከቱ",
+      learnMore: "ተጨማሪ ይወቁ",
       safetyTitle: "የደህንነት እና የግላዊነት ገደቦች",
       safetyBody:
         "የክስተት መዝገቦች በባክኤንድ ላይ ለባለቤቱ ብቻ የተገደቡ ናቸው። ይህ ፕሮቶታይፕ ለሙከራ የውሸት መረጃ ይጠቀማል።",
+    },
+    footer: {
+      description:
+        "በኢትዮጵያ ውስጥ ያሉ ሴቶችን እና ልጃገረዶችን ከተረጋገጡ የድጋፍ ድርጅቶች፣ ከግል መዝገብ እና ከኢኮኖሚያዊ ነፃነት መንገዶች ጋር የሚያገናኝ ደህንነቱ የተጠበቀ መድረክ።",
+      orgHeading: "ድርጅት",
+      safetyHeading: "ደህንነት እና መርጃዎች",
+      copyright: "© 2026 HerConnect Ethiopia። ግላዊነትን እና ተደራሽነትን ቅድሚያ ሰጥቶ የተዘጋጀ።",
     },
     support: {
       title: "የድጋፍ አገልግሎቶች ካርታ እና ማውጫ",

@@ -8,13 +8,34 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: [
+          "Arial",
+          "Noto Sans Ethiopic",
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
+      },
       colors: {
         brand: {
-          50: "#fdf4f6",
-          100: "#fbe8ec",
-          600: "#9f1239",
-          700: "#881337",
-          900: "#4c0519",
+          50: "#FBECE7",
+          100: "#F5DDD4",
+          200: "#F2C9BE",
+          300: "#CCA097",
+          400: "#B18882",
+          500: "#A45338",
+          600: "#9B4428",
+          700: "#7D351E",
+          800: "#502213",
+          900: "#2D1810",
+        },
+        surface: {
+          cream: "#F4F0EA",
+          ivory: "#FFFFFB",
+          stone: "#F5F4EF",
+          border: "#EAE2DC",
+          muted: "#6E5A53",
         },
       },
     },

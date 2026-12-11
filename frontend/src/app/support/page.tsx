@@ -51,32 +51,32 @@ export default function SupportPage() {
   }, [organizations]);
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-10 sm:px-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">{t.support.title}</h1>
-        <p className="mt-1 text-sm text-slate-600">{t.support.subtitle}</p>
+        <h1 className="text-3xl font-bold tracking-tight text-brand-900">{t.support.title}</h1>
+        <p className="mt-1 text-sm text-surface-muted">{t.support.subtitle}</p>
       </div>
 
       {fromMock && (
-        <div className="rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-xs text-sky-900">
+        <div className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-2.5 text-xs text-brand-800">
           {t.demoModeBanner}
         </div>
       )}
 
       {/* Filter bar */}
-      <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 rounded-2xl border border-surface-border bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.support.searchPlaceholder}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-lg border px-3 py-2 text-sm"
         />
 
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-lg border px-3 py-2 text-sm"
         >
           <option value="">{t.support.allCategories}</option>
           <option value="shelter">Shelter</option>
@@ -90,7 +90,7 @@ export default function SupportPage() {
         <select
           value={city}
           onChange={(e) => setCity(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-lg border px-3 py-2 text-sm"
         >
           <option value="">{t.support.allCities}</option>
           {cities.map((c) => (
@@ -100,12 +100,12 @@ export default function SupportPage() {
           ))}
         </select>
 
-        <label className="flex items-center gap-2 text-sm text-slate-700">
+        <label className="flex items-center gap-2 text-sm text-brand-900">
           <input
             type="checkbox"
             checked={verifiedOnly}
             onChange={(e) => setVerifiedOnly(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-brand-700"
+            className="h-4 w-4 rounded border-surface-border text-brand-600"
           />
           {t.support.verifiedOnly}
         </label>
@@ -142,23 +142,23 @@ export default function SupportPage() {
               <article
                 key={org.id}
                 onClick={() => setSelectedId(org.id)}
-                className={`cursor-pointer rounded-xl border bg-white p-5 shadow-sm transition ${
+                className={`cursor-pointer rounded-2xl border bg-white p-5 shadow-sm transition ${
                   selectedId === org.id
-                    ? "border-brand-700 ring-1 ring-brand-700"
-                    : "border-slate-200 hover:border-slate-300"
+                    ? "border-brand-600 ring-1 ring-brand-600"
+                    : "border-surface-border hover:border-brand-300"
                 }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h2 className="text-lg font-semibold text-slate-900">
+                  <h2 className="text-lg font-bold text-brand-900">
                     {displayName}
                   </h2>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                       isVerified
-                        ? "bg-emerald-100 text-emerald-800"
+                        ? "bg-brand-50 text-brand-700"
                         : isPending
                         ? "bg-amber-100 text-amber-800"
-                        : "bg-slate-200 text-slate-700"
+                        : "bg-[#F3EEEA] text-surface-muted"
                     }`}
                   >
                     {isVerified

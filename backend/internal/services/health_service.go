@@ -27,7 +27,7 @@ func NewHealthService(repo *repositories.HealthRepository) *HealthService {
 
 // Check evaluates API and database readiness.
 func (s *HealthService) Check(ctx context.Context) HealthStatus {
-	dbCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	dbCtx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
 
 	dbStatus := s.repo.Ping(dbCtx)

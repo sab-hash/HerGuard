@@ -2,6 +2,7 @@ package config
 
 import (
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 
@@ -24,11 +25,16 @@ type Config struct {
 
 // Load reads .env if present (ignoring missing file in production) and populates Config defaults.
 func Load() Config {
-	_ = godotenv.Load()
+	for _, envPath := range []string{".env", filepath.Join("backend", ".env")} {
+		if info, err := os.Stat(envPath); err == nil && !info.IsDir() {
+			_ = godotenv.Load(envPath)
+			break
+		}
+	}
 
 	port := getEnv("PORT", "8080")
 	appEnv := getEnv("APP_ENV", "development")
-	originsRaw := getEnv("ALLOWED_ORIGINS", "http://localhost:3000")
+	originsRaw := getEnv("ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:3001")
 	maxUpload := getEnvInt64("MAX_UPLOAD_BYTES", 10*1024*1024)
 
 	var origins []string

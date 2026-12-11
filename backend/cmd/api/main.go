@@ -28,14 +28,27 @@ func main() {
 
 	var pool *pgxpool.Pool
 	if cfg.DatabaseURL != "" {
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		p, err := pgxpool.New(ctx, cfg.DatabaseURL)
-		cancel()
+		poolCfg, err := pgxpool.ParseConfig(cfg.DatabaseURL)
 		if err != nil {
-			log.Printf("warning: failed to initialize database pool: %v", err)
+			log.Printf("warning: invalid DATABASE_URL: %v", err)
 		} else {
-			pool = p
-			defer pool.Close()
+			poolCfg.MinConns = 1
+			poolCfg.HealthCheckPeriod = 30 * time.Second
+			poolCfg.ConnConfig.ConnectTimeout = 10 * time.Second
+
+			ctx, cancel := context.WithTimeout(context.Background(), 12*time.Second)
+			p, err := pgxpool.NewWithConfig(ctx, poolCfg)
+			if err != nil {
+				cancel()
+				log.Printf("warning: failed to initialize database pool: %v", err)
+			} else {
+				if pingErr := p.Ping(ctx); pingErr != nil {
+					log.Printf("warning: initial database ping failed (will retry on requests): %v", pingErr)
+				}
+				cancel()
+				pool = p
+				defer pool.Close()
+			}
 		}
 	} else {
 		log.Println("info: DATABASE_URL not set; starting in health-only mode")

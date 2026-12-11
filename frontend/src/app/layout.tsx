@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { AuthProvider } from "@/features/auth/AuthContext";
 import { I18nProvider } from "@/lib/i18n/I18nProvider";
@@ -17,13 +18,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col">
+      <body className="flex min-h-screen flex-col font-sans">
         <I18nProvider>
           <AuthProvider>
             <Navbar />
-            <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-              {children}
-            </main>
+            <main className="flex-1">{children}</main>
+            <Footer />
           </AuthProvider>
         </I18nProvider>
       </body>

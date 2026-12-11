@@ -133,28 +133,32 @@ export default function DocumentationPage() {
   };
 
   if (authLoading) {
-    return <p className="text-sm text-slate-600">Checking session...</p>;
+    return (
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+        <p className="text-sm text-surface-muted">Checking session...</p>
+      </div>
+    );
   }
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-10 sm:px-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+        <h1 className="text-3xl font-bold tracking-tight text-brand-900">
           {t.documentation.title}
         </h1>
-        <p className="mt-1 text-sm text-slate-600">{t.documentation.subtitle}</p>
+        <p className="mt-1 text-sm text-surface-muted">{t.documentation.subtitle}</p>
       </div>
 
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-950">
+      <div className="rounded-2xl border border-brand-200 bg-brand-50 p-4 text-xs text-brand-800">
         {t.documentation.privacyBanner}
       </div>
 
       {!session || !accessToken ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="text-sm text-slate-700">{t.documentation.signInRequired}</p>
+        <div className="rounded-2xl border border-surface-border bg-white p-6 shadow-sm">
+          <p className="text-sm text-brand-900">{t.documentation.signInRequired}</p>
           <Link
             href="/login"
-            className="mt-4 inline-block rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600"
+            className="mt-4 inline-block rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
           >
             {t.nav.login}
           </Link>
@@ -266,7 +270,7 @@ export default function DocumentationPage() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-brand-700 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-600 disabled:opacity-50"
+              className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-50"
             >
               {saving ? "Saving..." : t.documentation.newRecord}
             </button>

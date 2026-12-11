@@ -40,7 +40,7 @@ func Register(engine *gin.Engine, deps Dependencies) {
 
 		// Authenticated endpoints
 		authed := v1.Group("")
-		authed.Use(middleware.RequireAuth(deps.Config.SupabaseJWTSecret, deps.RoleLookup))
+		authed.Use(middleware.RequireAuth(deps.Config.SupabaseJWTSecret, deps.RoleLookup, deps.Config.SupabaseURL))
 		{
 			authed.GET("/me", deps.ProfileHandler.GetMe)
 			authed.PATCH("/me", deps.ProfileHandler.UpdateMe)
